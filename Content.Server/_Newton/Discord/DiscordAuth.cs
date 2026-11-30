@@ -49,7 +49,7 @@ public sealed partial class DiscordAuth : IPostInjectInit
             }
             catch (Exception e)
             {
-                _sawmill.Warning("Failed delete all messages in channel {channel}", _channelId);
+                _sawmill.Warning("Failed delete all messages!", e);
             }
         });
     }
@@ -72,7 +72,7 @@ public sealed partial class DiscordAuth : IPostInjectInit
         if (!_enabled)
             return;
 
-        if (_channelId == 0 || _channelId == null)
+        if (_channelId == 0)
             return;
 
         var message = new MessageProperties
@@ -109,10 +109,10 @@ public sealed partial class DiscordAuth : IPostInjectInit
 
     private async void EndAuthAsync()
     {
-        if (_channelId == 0 || _channelId == null)
+        if (_channelId == 0)
             return;
 
-        if (_messageId == 0 || _messageId == null)
+        if (_messageId == 0)
             return;
 
         await _discordLink.DeleteMessageAsync(_channelId, _messageId);
