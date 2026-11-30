@@ -1,6 +1,8 @@
 using NetCord;
 using NetCord.Gateway;
+using NetCord.Rest;
 using Content.Server.Discord.DiscordLink;
+using Content.Server.Database;
 using Content.Shared._Newton.CCVars;
 using Content.Shared.CCVar;
 using Robust.Shared.Asynchronous;
@@ -8,7 +10,6 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Log;
 using Robust.Shared.Utility;
 using Robust.Shared.Network;
-using NetCord.Rest;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -20,6 +21,7 @@ public sealed partial class DiscordAuth : IPostInjectInit
     [Dependency] private DiscordLink _discordLink = default!;
     [Dependency] private ILogManager _logManager = default!;
     [Dependency] private IServerNetManager _netManager = default!;
+    [Dependency] private IServerDbManager _dbManager = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -102,7 +104,7 @@ public sealed partial class DiscordAuth : IPostInjectInit
         }
 
         _messageId = messageId;
-        _sawmill.Debug("Succes send message {message} to channel {Channel}", _messageId, _channelId);
+        _sawmill.Debug("Success send message {message} to channel {Channel}", _messageId, _channelId);
     }
 
     private async void EndAuthAsync()
@@ -183,6 +185,30 @@ public sealed partial class DiscordAuth : IPostInjectInit
             ));
             return;
         }
+
+        bool isLinkedGuid = await _dbManager.GetLinkedStatusAsync(playerGuid);
+        if (isLinkedGuid)
+        {
+            await interaction.SendResponseAsync(InteractionCallback.Message(
+                new InteractionMessageProperties
+                {
+                    Content = "⚠️ GUID который вы указали уже привязан!",
+                    Flags = MessageFlags.Ephemeral
+                }
+            ));
+            _sawmill.Info("Discord: {discord}, Player: {GUID} - try link account but is arleady linked", discordUserId, playerGuid);
+            return;
+        }
+
+        await _dbManager.AddToLinkListAsync(playerGuid, discordUserId);
+        _sawmill.Info("Discord: {discord}, Player: {GUID} - success linked", discordUserId, playerGuid);
+        await interaction.SendResponseAsync(InteractionCallback.Message(
+                new InteractionMessageProperties
+                {
+                    Content = "✅ Ваш дискорд привязан!",
+                    Flags = MessageFlags.Ephemeral
+                }
+            ));
     }
 
     private void OnGuildIdChanged(string guildId)
@@ -207,7 +233,16 @@ public sealed partial class DiscordAuth : IPostInjectInit
 
     private async Task OnClientConnecting(NetConnectingArgs e)
     {
-        Guid userGuid = e.UserId.UserId;
+        Guid player = e.UserId.UserId;
+        bool isLinked = await _dbManager.GetLinkedStatusAsync(player);
+
+        if (!isLinked)
+        {
+            e.Deny(new NetDenyReason(
+                $"\nДля игры на сервере необходимо привязать Discord.\n" +
+                $"Нажмите кнопку в канале авторизации и введите ваш GUID:\n{player}"
+            ));
+        }
     }
 
     void IPostInjectInit.PostInject()

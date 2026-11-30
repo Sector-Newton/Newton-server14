@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using System.IO;
 using System.Net;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -783,6 +782,38 @@ namespace Content.Server.Database
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.CountAdminLogs(round));
         }
+
+        // Newton-auth-start
+        public Task<bool> GetLinkedStatusAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetLinkedStatusAsync(player));
+        }
+
+        public Task<ulong> GetLinkedDiscordAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetLinkedDiscordAsync(player));
+        }
+
+        public Task AddToLinkListAsync(Guid player, ulong discordId)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.AddToLinkListAsync(player, discordId));
+        }
+
+        public Task RemoveFromLinkListAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.RemoveFromLinkListAsync(player));
+        }
+
+        public Task RemoveFromLinkListAsync(ulong discordId)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.RemoveFromLinkListAsync(discordId));
+        }
+        // Newton-auth-end
 
         public Task<bool> GetWhitelistStatusAsync(NetUserId player)
         {

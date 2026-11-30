@@ -28,7 +28,7 @@ namespace Content.Server.Database
         public DbSet<Server> Server { get; set; } = null!;
         public DbSet<AdminLog> AdminLog { get; set; } = null!;
         public DbSet<AdminLogPlayer> AdminLogPlayer { get; set; } = null!;
-        public DbSet<DiscordAuth> DiscordAuth { get; set; } = null!; // Newton-auth
+        public DbSet<DiscordLinkRecord> DiscordLinkRecord { get; set; } = null!; // Newton-auth
         public DbSet<Whitelist> Whitelist { get; set; } = null!;
         public DbSet<Blacklist> Blacklist { get; set; } = null!;
         public DbSet<Ban> Ban { get; set; } = default!;
@@ -399,7 +399,7 @@ namespace Content.Server.Database
     #region Discord Auth
 
     [Table("discord_auth")]
-    public class DiscordAuth
+    public class DiscordLinkRecord
     {
         [Key]
         [Required, Column("user_id")] public Guid UserId { get; set; }
