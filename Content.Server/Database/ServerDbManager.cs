@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.IO;
 using System.Net;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -221,6 +222,22 @@ namespace Content.Server.Database
         Task<int> CountAdminLogs(int round);
 
         #endregion
+
+        // Newton-auth-start
+        #region Discord Auth
+
+        Task<bool> GetLinkedStatusAsync(Guid player);
+
+        Task<ulong> GetLinkedDiscordAsync(Guid player);
+
+        Task AddToLinkListAsync(Guid player, ulong discordId);
+
+        Task RemoveFromLinkListAsync(Guid player);
+
+        Task RemoveFromLinkListAsync(ulong discordId);
+
+        #endregion
+        // Newton-auth-end
 
         #region Whitelist
 

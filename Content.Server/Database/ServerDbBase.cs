@@ -1004,6 +1004,53 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         #endregion
 
+        // Newton-auth-start
+        #region Discord Auth
+
+        public async Task<bool> GetLinkedStatusAsync(Guid player)
+        {
+            await using var db = await GetDb();
+
+            return await db.DbContext.DiscordAuth.AnyAsync(w => w.UserId == player);
+        }
+
+        public async Task<ulong> GetLinkedDiscordAsync(Guid player)
+        {
+            await using var db = await GetDb();
+
+            return await db.DbContext.DiscordAuth
+                .Where(w => w.UserId == player)
+                .Select(w => (ulong)w.DiscordId)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task AddToLinkListAsync(Guid player, ulong discordId)
+        {
+            await using var db = await GetDb();
+
+            db.DbContext.DiscordAuth.Add(new DiscordAuth { UserId = player, DiscordId = (long)discordId });
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        public async Task RemoveFromLinkListAsync(Guid player)
+        {
+            await using var db = await GetDb();
+            var entry = await db.DbContext.DiscordAuth.SingleAsync(w => w.UserId == player);
+            db.DbContext.DiscordAuth.Remove(entry);
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        public async Task RemoveFromLinkListAsync(ulong discordId)
+        {
+            await using var db = await GetDb();
+            var entry = await db.DbContext.DiscordAuth.SingleAsync(w => w.DiscordId == (long)discordId);
+            db.DbContext.DiscordAuth.Remove(entry);
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        #endregion
+        // Newton-auth-end
+
         #region Whitelist
 
         public async Task<bool> GetWhitelistStatusAsync(NetUserId player)
