@@ -233,6 +233,9 @@ public sealed partial class DiscordAuth : IPostInjectInit
 
     private async Task OnClientConnecting(NetConnectingArgs e)
     {
+        if (!_enabled)
+            return;
+
         Guid player = e.UserId.UserId;
         bool isLinked = await _dbManager.GetLinkedStatusAsync(player);
 
