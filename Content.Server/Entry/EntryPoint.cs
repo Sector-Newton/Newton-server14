@@ -4,6 +4,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Notes; // Newton
 using Content.Server.Newton.Administration.Managers; // Newton
+using Content.Server.Newton.Discord; // Newton-auth
 using Content.Server.Afk;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection;
@@ -52,6 +53,7 @@ namespace Content.Server.Entry
         [Dependency] private ContentNetworkResourceManager _netResMan = default!;
         [Dependency] private DiscordChatLink _discordChatLink = default!;
         [Dependency] private DiscordLink _discordLink = default!;
+        [Dependency] private DiscordAuth _discordAuth = default!; // Newton-auth
         [Dependency] private EuiManager _euiManager = default!;
         [Dependency] private GhostKickManager _ghostKick = default!;
         [Dependency] private IAdminManager _admin = default!;
@@ -166,6 +168,7 @@ namespace Content.Server.Entry
             _afk.Initialize();
             _rules.Initialize();
             _discordLink.Initialize();
+            _discordAuth.Initialize(); // Newton-auth
             _discordChatLink.Initialize();
             _euiManager.Initialize();
             _gameMap.Initialize();
@@ -211,6 +214,7 @@ namespace Content.Server.Entry
             _serverApi.Shutdown();
 
             // We don't care when or how this finishes, just spin the task off into the void.
+            _discordAuth.Shutdown(); // Newton-auth
             _ = _discordLink.Shutdown();
             _discordChatLink.Shutdown();
         }

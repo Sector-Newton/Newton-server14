@@ -168,6 +168,28 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             }
         }
         // Newton-banwebhook-start
+        var adminDiscordId = banInfo.BanningAdmin == null
+            ? 0
+            : await _db.GetLinkedDiscordAsync(banInfo.BanningAdmin.Value.UserId);
+
+        var adminDiscord = $"<@{adminDiscordId}>";
+
+        var discordIds = new List<ulong>();
+
+        foreach (var user in banInfo.Users)
+        {
+            ulong discordId = await _db.GetLinkedDiscordAsync(user.UserId.UserId);
+
+            if (discordId != 0)
+            {
+                discordIds.Add(discordId);
+            }
+        }
+
+        var discord = discordIds.Count == 0
+            ? "null"
+            : string.Join(", ", discordIds.Select(u => $"<@{u}>"));
+
         var banId = addBanAsync.Id == null
             ? 0
             : (int)addBanAsync.Id;
@@ -209,7 +231,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         _sawmill.Info(logMessage);
         _chat.SendAdminAlert(logMessage);
 
-        await _webhookManager.SendBanWebhook(await GenerateBanPayload(adminName, string.Join(", ", banInfo.Users.Select(u => $"{u.UserName}")), banInfo.Reason, banDef.Severity, expiresString, banId.ToString(), roundId.ToString())); // Newton-banwebhook
+        await _webhookManager.SendBanWebhook(await GenerateBanPayload(adminName, string.Join(", ", banInfo.Users.Select(u => $"{u.UserName}")), banInfo.Reason, banDef.Severity, expiresString, banId.ToString(), roundId.ToString(), adminDiscord, discord)); // Newton-banwebhook
         KickMatchingConnectedPlayers(banDef, "newly placed ban");
     }
 
@@ -286,6 +308,28 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             ? Loc.GetString("cmd-roleban-inf")
             : Loc.GetString("cmd-roleban-until", ("expires", expires));
         // Newton-banwebhook-start
+        var adminDiscordId = banInfo.BanningAdmin == null
+            ? 0
+            : await _db.GetLinkedDiscordAsync(banInfo.BanningAdmin.Value.UserId);
+
+        var adminDiscord = $"<@{adminDiscordId}>";
+
+        var discordIds = new List<ulong>();
+
+        foreach (var user in banInfo.Users)
+        {
+            ulong discordId = await _db.GetLinkedDiscordAsync(user.UserId.UserId);
+
+            if (discordId != 0)
+            {
+                discordIds.Add(discordId);
+            }
+        }
+
+        var discord = discordIds.Count == 0
+            ? "null"
+            : string.Join(", ", discordIds.Select(u => $"<@{u}>"));
+
         var banId = addBanAsync.Id == null
             ? 0
             : (int)addBanAsync.Id;
@@ -321,7 +365,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
                 SendRoleBans(session);
         }
 
-        await _webhookManager.SendBanWebhook(await GenerateRoleBanPayload(adminName,string.Join(", ", banInfo.Users.Select(u => $"{u.UserName}")), banInfo.Reason, banDef.Severity, expiresString, rolesString, banId.ToString(), roundId.ToString())); // Newton-banwebhook
+        await _webhookManager.SendBanWebhook(await GenerateRoleBanPayload(adminName,string.Join(", ", banInfo.Users.Select(u => $"{u.UserName}")), banInfo.Reason, banDef.Severity, expiresString, rolesString, banId.ToString(), roundId.ToString(), adminDiscord, discord)); // Newton-banwebhook
     }
 
     private async Task<(BanDef Ban, DateTimeOffset? Expires)> CreateBanDef(
@@ -558,9 +602,8 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     // Newton-banwebhook-start
     #region "WEBHOOK"
 
-    
 
-    private async Task<WebhookPayload> GenerateBanPayload(string adminName, string targetName, string reason, NoteSeverity noteSeverity, string expires, string banId, string roundId)
+    private async Task<WebhookPayload> GenerateBanPayload(string adminName, string targetName, string reason, NoteSeverity noteSeverity, string expires, string banId, string roundId, string adminMention, string mention)
     {
         var severity = "";
 
@@ -586,7 +629,9 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             ("targetName", targetName),
             ("reason", reason),
             ("severity", severity),
-            ("expires", expires));
+            ("expires", expires),
+            ("adminMention", adminMention),
+            ("mention", mention));
         var footer = Loc.GetString("ban-webhook-footer", ("id", roundId), ("servername", _serverName));
 
         return new WebhookPayload
@@ -609,7 +654,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         };
     }
 
-    private async Task<WebhookPayload> GenerateRoleBanPayload(string adminName, string targetName, string reason, NoteSeverity noteSeverity, string expires, string roles, string banId, string roundId)
+    private async Task<WebhookPayload> GenerateRoleBanPayload(string adminName, string targetName, string reason, NoteSeverity noteSeverity, string expires, string roles, string banId, string roundId, string adminMention, string mention)
     {
         var severity = "";
 
@@ -634,9 +679,10 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             ("adminName", adminName),
             ("targetName", targetName),
             ("reason", reason),
-            ("roles", roles),
             ("severity", severity),
-            ("expires", expires));
+            ("expires", expires),
+            ("adminMention", adminMention),
+            ("mention", mention));
         var footer = Loc.GetString("jobban-webhook-footer", ("id", roundId), ("servername", _serverName));
 
         return new WebhookPayload

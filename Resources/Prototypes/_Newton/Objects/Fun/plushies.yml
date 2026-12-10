@@ -1,3 +1,4 @@
+# Base to all newton custom plushies. Please, use this
 - type: entity
   abstract: true
   parent: [ BaseItem, BaseStash ]
@@ -23,7 +24,7 @@
         Blunt: 0
     hidden: true
   - type: UseDelay
-    delay: 10
+    delay: 8
   - type: TriggerOnActivate
   - type: TriggerOnSignal
   - type: DeviceNetwork
@@ -96,6 +97,18 @@
   - type: SpeakOnTrigger
     pack: PlushieIviSpeech
 
+- type: entity
+  parent: BaseNewtonPlushie
+  id: PlushieOlivka
+  name: плюшевая Оливия Найт
+  description: Плюшевая... Ай, мне лень.
+  components:
+  - type: Sprite
+    state: olivka
+  - type: SpeakOnTrigger
+    pack: PlushieOlivkaSpeech
+
+# Table of all newton custom plushies. Please, add your custom plushie here
 - type: entityTable
   id: AllNewtonPlushieTable
   table: !type:GroupSelector
@@ -105,3 +118,4 @@
     - id: PlushieKarl
     - id: PlushieRaisa
     - id: PlushieIvi
+    - id: PlushieOlivka

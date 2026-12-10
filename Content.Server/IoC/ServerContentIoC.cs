@@ -2,6 +2,7 @@ using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Newton.Administration.Managers; // Newton
+using Content.Server.Newton.Discord; // Newton-auth
 using Content.Server.Administration.Notes;
 using Content.Server.Afk;
 using Content.Server.Chat.Managers;
@@ -87,5 +88,6 @@ internal static class ServerContentIoC
         deps.Register<ISharedFeedbackManager, ServerFeedbackManager>();
         deps.Register<WhitelistManager>();
         IoCManager.Register<TTSManager>(); // Corvax-TTS
+        IoCManager.Register<DiscordAuth>(); // Newton-auth
     }
 }

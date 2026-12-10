@@ -7,11 +7,14 @@ namespace Content.Shared._Newton.CCVars;
 public sealed partial class NewtonCCVars : CVars
 {
     public static readonly CVarDef<string> DiscordBanWebhook =
-        CVarDef.Create("discord.ban_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.ban_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
     public static readonly CVarDef<string> DiscordNotesWebhook =
-        CVarDef.Create("discord.notes_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.notes_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
-    public static readonly CVarDef<bool> MainDiscipline =
-        CVarDef.Create("ic.main_discipline", false, CVar.SERVER | CVar.REPLICATED);
+    public static readonly CVarDef<bool> DiscordAuth =
+        CVarDef.Create("discord.auth", false, CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> DiscordAuthChannel =
+        CVarDef.Create("discord.auth_channel_id", string.Empty, CVar.SERVERONLY);
 }

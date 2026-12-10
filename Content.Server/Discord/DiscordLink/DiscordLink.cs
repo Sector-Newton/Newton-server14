@@ -74,6 +74,8 @@ public sealed partial class DiscordLink : IPostInjectInit
     ///     Event that is raised when a message is received from Discord. This is raised for every message, including commands.
     /// </summary>
     public event Action<Message>? OnMessageReceived;
+    public event Action<ButtonInteraction>? OnButtonReceived; // Newton-auth
+    public event Action<ModalInteraction>? OnModalReceived; // Newton-auth
 
     // TODO: consider implementing this in a way where we can unregister it in a similar way
     public void RegisterCommandCallback(Action<CommandReceivedEventArgs> callback, string command)
@@ -119,6 +121,7 @@ public sealed partial class DiscordLink : IPostInjectInit
         });
         _client.MessageCreate += OnCommandReceivedInternal;
         _client.MessageCreate += OnMessageReceivedInternal;
+        _client.InteractionCreate += OnInteractionReceivedInternal; // Newton-auth
 
         _botToken = token;
         // Since you cannot change the token while the server is running / the DiscordLink is initialized,
@@ -153,6 +156,7 @@ public sealed partial class DiscordLink : IPostInjectInit
             // Unsubscribe from the events.
             _client.MessageCreate -= OnCommandReceivedInternal;
             _client.MessageCreate -= OnMessageReceivedInternal;
+            _client.InteractionCreate -= OnInteractionReceivedInternal; // Newton-auth
 
             await _client.CloseAsync();
             _client.Dispose();
@@ -223,12 +227,79 @@ public sealed partial class DiscordLink : IPostInjectInit
         return ValueTask.CompletedTask;
     }
 
+    // Newton-auth-start
+    private ValueTask OnInteractionReceivedInternal(NetCord.Interaction interaction)
+    {
+        switch (interaction)
+        {
+            case ButtonInteraction button:
+                OnButtonReceived?.Invoke(button);
+                break;
+            case ModalInteraction modal:
+                OnModalReceived?.Invoke(modal);
+                break;
+        }
+        return ValueTask.CompletedTask;
+    }
+    // Newton-auth-end
+
     #region Proxy methods
 
     /// <summary>
     /// Sends a message to a Discord channel with the specified ID. Without any mentions.
     /// </summary>
-    public async Task SendMessageAsync(ulong channelId, string message)
+    public async Task<ulong> SendMessageAsync(ulong channelId, string? message = null, MessageProperties? messageProperties = null) // Newton-auth-edit
+    {
+        if (_client == null)
+        {
+            return 0;
+        }
+
+        var channel = await _client.Rest.GetChannelAsync(channelId) as TextChannel;
+        if (channel == null)
+        {
+            _sawmill.Error("Tried to send a message to Discord but the channel {Channel} was not found.", channel);
+            return 0;
+        }
+
+        if (message != null && messageProperties == null)
+        {
+            var response = await channel.SendMessageAsync(new MessageProperties()
+            {
+                AllowedMentions = AllowedMentionsProperties.None,
+                Content = message,
+            });
+            return response.Id;
+        }
+
+        if (messageProperties != null)
+        {
+            var response = await channel.SendMessageAsync(messageProperties);
+            return response.Id;
+        }
+
+        return 0;
+    }
+
+    // Newton-auth-start
+    public async Task DeleteMessageAsync(ulong channelId, ulong messageId)
+    {
+        if (_client == null)
+        {
+            return;
+        }
+
+        var message = await _client.Rest.GetMessageAsync(channelId, messageId) as RestMessage;
+        if (message == null)
+        {
+            _sawmill.Error("message in {Channel} was not found.", channelId);
+            return;
+        }
+
+        await message.DeleteAsync();
+    }
+
+    public async Task DeleteAllBotMessagesAsync(ulong channelId)
     {
         if (_client == null)
         {
@@ -238,16 +309,20 @@ public sealed partial class DiscordLink : IPostInjectInit
         var channel = await _client.Rest.GetChannelAsync(channelId) as TextChannel;
         if (channel == null)
         {
-            _sawmill.Error("Tried to send a message to Discord but the channel {Channel} was not found.", channel);
+            _sawmill.Error("Channel {Channel} was not found.", channel);
             return;
         }
 
-        await channel.SendMessageAsync(new MessageProperties()
+        var allMessages = new List<ulong>();
+        await foreach (var msg in _client.Rest.GetMessagesAsync(channelId, new PaginationProperties<ulong> { BatchSize = 100 }))
         {
-            AllowedMentions = AllowedMentionsProperties.None,
-            Content = message,
-        });
+            if (msg.Author.IsBot)
+                allMessages.Add(msg.Id);
+        }
+            
+        await channel.DeleteMessagesAsync(allMessages);
     }
+    // Newton-auth-end
 
     #endregion
 }

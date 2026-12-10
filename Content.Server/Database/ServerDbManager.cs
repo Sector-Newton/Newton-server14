@@ -222,6 +222,22 @@ namespace Content.Server.Database
 
         #endregion
 
+        // Newton-auth-start
+        #region Discord Auth
+
+        Task<bool> GetLinkedStatusAsync(Guid player);
+
+        Task<ulong> GetLinkedDiscordAsync(Guid player);
+
+        Task AddToLinkListAsync(Guid player, ulong discordId);
+
+        Task RemoveFromLinkListAsync(Guid player);
+
+        Task RemoveFromLinkListAsync(ulong discordId);
+
+        #endregion
+        // Newton-auth-end
+
         #region Whitelist
 
         Task<bool> GetWhitelistStatusAsync(NetUserId player);
@@ -766,6 +782,38 @@ namespace Content.Server.Database
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.CountAdminLogs(round));
         }
+
+        // Newton-auth-start
+        public Task<bool> GetLinkedStatusAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetLinkedStatusAsync(player));
+        }
+
+        public Task<ulong> GetLinkedDiscordAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetLinkedDiscordAsync(player));
+        }
+
+        public Task AddToLinkListAsync(Guid player, ulong discordId)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.AddToLinkListAsync(player, discordId));
+        }
+
+        public Task RemoveFromLinkListAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.RemoveFromLinkListAsync(player));
+        }
+
+        public Task RemoveFromLinkListAsync(ulong discordId)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.RemoveFromLinkListAsync(discordId));
+        }
+        // Newton-auth-end
 
         public Task<bool> GetWhitelistStatusAsync(NetUserId player)
         {
