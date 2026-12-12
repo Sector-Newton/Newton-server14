@@ -6,6 +6,7 @@
   - TeslaCoilFlatpack
   - SingularityGeneratorFlatpack
   - TeslaGeneratorFlatpack
+  - ContainmentFieldGeneratorFlatpack
 
 - type: latheRecipePack
   id: ToolsDynamic
@@ -29,6 +30,7 @@
   - HandheldStationMap
   - ClothingHeadHatWelding
   - ClothingHeadHatCone
+  - RadioHandheld
 
 - type: latheRecipePack
   id: ElectronicsDynamic

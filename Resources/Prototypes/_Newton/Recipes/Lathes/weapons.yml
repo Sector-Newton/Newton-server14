@@ -1,0 +1,9 @@
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: WeaponTaser
+  result: WeaponTaser
+  materials:
+    Steel: 300
+    Glass: 200
+    Plastic: 200
+    Gold: 100

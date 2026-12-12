@@ -1,0 +1,15 @@
+- type: latheRecipe
+  id: ClothingShoesBootsMag
+  result: ClothingShoesBootsMag
+  completetime: 10
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  id: RadioHandheld
+  result: RadioHandheld
+  completetime: 1
+  materials:
+    Steel: 100
+    Plastic: 50

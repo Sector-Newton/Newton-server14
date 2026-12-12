@@ -131,15 +131,15 @@
     - BasicChemistryStatic
     - RollerBedsStatic
     - ServiceStatic
+    - CablesStatic
+    - ToolsStatic
+    - PartsStatic
+    - AtmosStatic
+    - LightsStatic
+    - ElectronicsStatic
     dynamicPacks:
-    - LightsDynamic
     - CargoDynamic
-    - AtmosDynamic
-    - CablesDynamic
-    - ToolsDynamic
-    - PartsDynamic
     - PowerCellsDynamic
-    - ElectronicsDynamic
     - PowerGenerationPack
     # SN-end
   - type: EmagLatheRecipes
@@ -272,6 +272,7 @@
     staticPacks:
     - ServiceBoardsStatic
     - MedicalBoardsStatic
+    - CargoBoardsStatic
     dynamicPacks:
     - CommandBoards
     - ScienceBoards
@@ -284,6 +285,7 @@
     - ShuttleBoards
     - SiloBoard
     - MiningServerPack
+    - PowerGenerationPack
     # SN-end
   - type: EmagLatheRecipes
     emagDynamicPacks:

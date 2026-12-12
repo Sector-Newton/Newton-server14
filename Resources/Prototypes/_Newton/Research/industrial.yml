@@ -1,3 +1,5 @@
+# INDUSTRIAL
+
 - type: technology
   id: BasicTools
   name: research-technology-basic-tools
@@ -129,6 +131,7 @@
   - Holoprojector
   - HoloprojectorSecurity
   - HolofanProjector
+  - HoloprojectorField
   technologyPrerequisites:
   - BasicEngineering
 
@@ -249,6 +252,24 @@
   - HoloProjectors
 
 - type: technology
+  id: IndistrialBoots
+  name: research-technology-indistrial-boots
+  uiPos: 7, -1
+  icon:
+    sprite: Clothing/Shoes/Boots/magboots.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - ClothingShoesBootsMag
+  - ClothingShoesBootsMagSci
+  - ClothingShoesBootsMoon
+  - ClothingShoesBootsJump
+  technologyPrerequisites:
+  - EngineeringInstruments
+
+- type: technology
   id: SingularityEnergy
   name: research-technology-singularity-energy
   uiPos: 2, -4
@@ -262,6 +283,7 @@
   - SingularityGeneratorFlatpack
   - TeslaGeneratorFlatpack
   - EmitterCircuitboard
+  - ContainmentFieldGeneratorFlatpack
   technologyPrerequisites:
   - AdvancedEngineering
   - AdvancedEnergy
@@ -290,13 +312,14 @@
   name: research-technology-telecom
   uiPos: 4, -2
   icon:
-    sprite: Objects/Tools/handdrill.rsi
-    state: handdrill
+    sprite: Structures/Machines/holopad.rsi
+    state: base
   discipline: Industrial
   tier: 2
   cost: 12500
   recipeUnlocks:
   - SurveillanceCameraRouterCircuitboard
+  - SurveillanceCameraWirelessRouterCircuitboard
   - TelecomServerCircuitboard
   - HolopadMachineCircuitboard
   - CrewMonitoringServerMachineCircuitboard
@@ -304,3 +327,96 @@
   - CommsComputerCircuitboard
   technologyPrerequisites:
   - BasicEngineering
+
+# CARGO
+
+- type: technology
+  id: BasicMining
+  name: research-technology-basic-mining
+  uiPos: -3, 0
+  icon:
+    sprite: Objects/Weapons/Melee/pickaxe.rsi
+    state: pickaxe
+  discipline: Industrial
+  tier: 1
+  cost: 1000
+  recipeUnlocks:
+  - AppraisalTool
+  - Pickaxe
+  - UtilityKnife
+  - OreProcessorMachineCircuitboard
+  - SalvageMagnetMachineCircuitboard
+
+- type: technology
+  id: MiningInstruments
+  name: research-technology-mining-instruments
+  uiPos: -3, -1
+  icon:
+    sprite: Objects/Tools/handdrill.rsi
+    state: handdrill
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - MiningDrill
+  - RadioHandheld
+  - HandheldGPSBasic
+  - HandHeldMassScanner
+  - MineralScannerEmpty
+  - SalvageExpeditionsComputerCircuitboard
+  - ShuttleGunKineticCircuitboard
+  technologyPrerequisites:
+  - BasicMining
+
+- type: technology
+  id: BluespaceCargoTransport
+  name: research-technology-bluespace-cargo-transport
+  uiPos: -2, -1
+  icon:
+    sprite: Structures/cargo_telepad.rsi
+    state: display
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - CargoTelepadMachineCircuitboard
+  technologyPrerequisites:
+  - MiningInstruments
+  - BluespaceTechnology
+
+- type: technology
+  id: ProtoKineticAccelerator
+  name: research-technology-proto-kinetic-accelerator
+  uiPos: -4, -1
+  icon:
+    sprite: Objects/Weapons/Guns/Basic/kinetic_accelerator.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - WeaponProtoKineticAccelerator
+  - PKAUpgradeDamage
+  - PKAUpgradeRange
+  - PKAUpgradeFireRate
+  technologyPrerequisites:
+  - MiningInstruments
+
+- type: technology
+  id: AdvancedMining
+  name: research-technology-advanced-mining
+  uiPos: -3, -3
+  icon:
+    sprite: Structures/Machines/ore_processor_industrial.rsi
+    state: icon
+  discipline: Industrial
+  tier: 3
+  cost: 20000
+  recipeUnlocks:
+  - AdvancedMineralScannerEmpty
+  - MiningDrillDiamond
+  - OreBagOfHolding
+  - MaterialSiloMachineCircuitboard
+  - OreProcessorIndustrialMachineCircuitboard
+  technologyPrerequisites:
+  - BasicMining

@@ -114,3 +114,16 @@
   parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
   id: PowerComputerCircuitboard
   result: PowerComputerCircuitboard
+
+# Containment Field Generator Flatpack
+- type: latheRecipe
+  id: ContainmentFieldGeneratorFlatpack
+  result: ContainmentFieldGeneratorFlatpack
+  completetime: 10
+  materials:
+    Steel: 500
+    Plastic: 250
+    Glass: 500
+    Silver: 200
+    Gold: 200
+    Plasma: 200
