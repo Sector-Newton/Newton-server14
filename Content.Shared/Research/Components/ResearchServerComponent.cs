@@ -21,6 +21,16 @@ public sealed partial class ResearchServerComponent : Component
     [DataField("points"), ViewVariables(VVAccess.ReadWrite)]
     public int Points;
 
+    // Newton-start
+
+    /// <summary>
+    /// The amount of data on the server.
+    /// </summary>
+    [AutoNetworkedField]
+    [DataField("data"), ViewVariables(VVAccess.ReadWrite)]
+    public int Data;
+    // Newton-end
+
     /// <summary>
     /// A unique numeric id representing the server
     /// </summary>
@@ -61,3 +71,11 @@ public readonly record struct ResearchServerPointsChangedEvent(EntityUid Server,
 [ByRefEvent]
 public record struct ResearchServerGetPointsPerSecondEvent(EntityUid Server, int Points);
 
+// Newton-start
+[ByRefEvent]
+public readonly record struct ResearchServerDataChangedEvent(EntityUid Server, int Total, int Delta);
+
+[ByRefEvent]
+public record struct ResearchServerGetDataPerSecondEvent(EntityUid Server, int Data);
+
+// Newton-end

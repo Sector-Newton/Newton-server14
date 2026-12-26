@@ -30,10 +30,12 @@ namespace Content.Shared.Research.Components
     public sealed class ResearchConsoleBoundInterfaceState : BoundUserInterfaceState
     {
         public int Points;
+        public int Data; // Newton
         public Dictionary<string, ResearchStatus> ResearchStatus; // Newton
-        public ResearchConsoleBoundInterfaceState(int points, Dictionary<string, ResearchStatus> researchStatus) // Newton
+        public ResearchConsoleBoundInterfaceState(int points, int data, Dictionary<string, ResearchStatus> researchStatus) // Newton
         {
             Points = points;
+            Data = data; // Newton
             ResearchStatus = researchStatus; // Newton
         }
     }

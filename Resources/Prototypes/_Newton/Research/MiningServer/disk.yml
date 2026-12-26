@@ -10,6 +10,7 @@
   - type: Appearance
   - type: UpgraderDisk
     pointsadd: 10
+    dataadd: 1
 
 - type: entity
   parent: BaseUpgraderDisk
@@ -23,6 +24,7 @@
     - state: datadisk_label
   - type: UpgraderDisk
     pointsadd: 10
+    dataadd: 1
     energyadd: 0
 
 - type: entity
@@ -42,6 +44,7 @@
       visible: true
   - type: UpgraderDisk
     pointsadd: 20
+    dataadd: 2
     energyadd: 0
 
 - type: entity
@@ -61,4 +64,5 @@
       visible: true
   - type: UpgraderDisk
     pointsadd: 40
+    dataadd: 3
     energyadd: 0

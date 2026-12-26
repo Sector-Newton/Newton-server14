@@ -115,7 +115,7 @@
     state: server-on
   discipline: Experimental
   tier: 2
-  cost: 20000
+  cost: 10000
   recipeUnlocks:
   - MiningServerCircuitboard
   - UpgraderDiskT1
@@ -131,7 +131,7 @@
     state: icon
   discipline: Experimental
   tier: 3
-  cost: 30000
+  cost: 20000
   recipeUnlocks:
   - UpgraderDiskT2
   - UpgraderDiskT3

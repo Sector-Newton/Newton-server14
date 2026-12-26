@@ -1,0 +1,13 @@
+- type: reaction
+  id: ServerCoolant
+  reactants:
+    Silicon:
+      amount: 1
+    Fluorine:
+      amount: 2
+    Hydrogen:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    ServerCoolant: 5

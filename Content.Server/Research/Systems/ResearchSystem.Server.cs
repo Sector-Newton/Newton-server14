@@ -50,6 +50,7 @@ public sealed partial class ResearchSystem
         if (!CanRun(uid))
             return;
         ModifyServerPoints(uid, GetPointsPerSecond(uid, component) * time, component);
+        ModifyServerData(uid, GetDataPerSecond(uid, component) * time, component); // Newton
     }
 
     /// <summary>
@@ -169,4 +170,42 @@ public sealed partial class ResearchSystem
         }
         Dirty(uid, component);
     }
+
+    // Newton-start
+    public int GetDataPerSecond(EntityUid uid, ResearchServerComponent? component = null)
+    {
+        var data = 0;
+
+        if (!Resolve(uid, ref component))
+            return data;
+
+        if (!CanRun(uid))
+            return data;
+
+        var ev = new ResearchServerGetDataPerSecondEvent(uid, data);
+        foreach (var client in component.Clients)
+        {
+            RaiseLocalEvent(client, ref ev);
+        }
+        return ev.Data;
+    }
+
+    public void ModifyServerData(EntityUid uid, int data, ResearchServerComponent? component = null)
+    {
+        if (data == 0)
+            return;
+
+        if (!Resolve(uid, ref component))
+            return;
+        component.Data += data;
+        var ev = new ResearchServerDataChangedEvent(uid, component.Data, data);
+        foreach (var client in component.Clients)
+        {
+            RaiseLocalEvent(client, ref ev);
+        }
+        Dirty(uid, component);
+    }
+
+    // Yeah, i just copy this method >:3
+    // Newton-end
 }

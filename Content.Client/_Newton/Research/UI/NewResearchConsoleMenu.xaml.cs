@@ -116,8 +116,8 @@ public sealed partial class NewResearchConsoleMenu : FancyWindow
         ResearchAmountLabel.SetMessage(amountMsg);
 
         var msg = new FormattedMessage();
-        msg.AddMarkupOrThrow(Loc.GetString("research-console-menu-crypto-text",
-            ("crypto", 0)));
+        msg.AddMarkupOrThrow(Loc.GetString("research-console-menu-data-text",
+            ("data", state.Data)));
         CryptoLabel.SetMessage(msg);
 
         if (!_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))

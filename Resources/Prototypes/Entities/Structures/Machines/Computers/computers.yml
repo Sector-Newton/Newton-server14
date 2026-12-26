@@ -521,7 +521,7 @@
         occludes: True
         ents: []
   - type: AccessReader
-    access: [["Command"]]
+    access: [["Command", "Research"]] # SN
   - type: Lock
     unlockOnClick: false
 

@@ -23,6 +23,7 @@ public sealed partial class ResearchSystem
         SubscribeLocalEvent<ResearchConsoleComponent, ConsoleUnlockTechnologyMessage>(OnConsoleUnlock);
         SubscribeLocalEvent<ResearchConsoleComponent, BeforeActivatableUIOpenEvent>(OnConsoleBeforeUiOpened);
         SubscribeLocalEvent<ResearchConsoleComponent, ResearchServerPointsChangedEvent>(OnPointsChanged);
+        SubscribeLocalEvent<ResearchConsoleComponent, ResearchServerDataChangedEvent>(OnDataChanged); // Newton
         SubscribeLocalEvent<ResearchConsoleComponent, ResearchRegistrationChangedEvent>(OnConsoleRegistrationChanged);
         SubscribeLocalEvent<ResearchConsoleComponent, TechnologyDatabaseModifiedEvent>(OnConsoleDatabaseModified);
         SubscribeLocalEvent<ResearchConsoleComponent, TechnologyDatabaseSynchronizedEvent>(OnConsoleDatabaseSynchronized);
@@ -81,10 +82,12 @@ public sealed partial class ResearchSystem
         HashSet<ProtoId<TechnologyPrototype>> unlocked;
         HashSet<ProtoId<TechnologyPrototype>> allTech;
         var points = 0;
+        var data = 0;
 
         if (TryGetClientServer(uid, out var serverUid, out var serverComponent, clientComponent) && TryComp<TechnologyDatabaseComponent>(serverUid, out var db))
         {
             points = clientComponent.ConnectedToServer ? serverComponent.Points : 0;
+            data = clientComponent.ConnectedToServer ? serverComponent.Data : 0;
             syncedDb = db;
             available = new HashSet<ProtoId<TechnologyPrototype>>(db.AvailableTechnologies);
             unlocked = new HashSet<ProtoId<TechnologyPrototype>>(db.UnlockedTechnologies);
@@ -127,7 +130,7 @@ public sealed partial class ResearchSystem
             researchStatusDict = new Dictionary<string, ResearchStatus>();
         }
 
-        state = new ResearchConsoleBoundInterfaceState(points, researchStatusDict);
+        state = new ResearchConsoleBoundInterfaceState(points, data, researchStatusDict);
 
         _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key, state);
     }
@@ -138,6 +141,15 @@ public sealed partial class ResearchSystem
             return;
         UpdateConsoleInterface(uid, component);
     }
+
+    // Newton-start
+    private void OnDataChanged(EntityUid uid, ResearchConsoleComponent component, ref ResearchServerDataChangedEvent args)
+    {
+        if (!_uiSystem.IsUiOpen(uid, ResearchConsoleUiKey.Key))
+            return;
+        UpdateConsoleInterface(uid, component);
+    }
+    // Newton-end
 
     private void OnConsoleRegistrationChanged(EntityUid uid, ResearchConsoleComponent component, ref ResearchRegistrationChangedEvent args)
     {

@@ -23,7 +23,7 @@ research-console-unlock-technology-radio-broadcast = Пользователь [b
 ## Rework
 research-console-menu-tooltip = Стоимость: { $cost }
 research-console-tier-info-small-percentage = : { $percentage }%
-research-console-menu-crypto-text = Крипто-валюта: { $crypto }
+research-console-menu-data-text = Вычислительные данные: { $data }
 research-console-menu-recenter-button = Сбросить
 research-console-menu-server-researched-button = Исследовано
 research-console-info-cost-title = [bold]Стоимость[/bold]
