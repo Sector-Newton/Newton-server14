@@ -37,3 +37,7 @@ mining-server-console-card-power-label = Мощность:
 mining-server-console-card-mode-label = Режим:
 mining-server-console-card-mode-points-label = Очки
 mining-server-console-card-mode-data-label = Данные
+
+# guide
+
+guide-entry-mining-server = Сервера и данные
