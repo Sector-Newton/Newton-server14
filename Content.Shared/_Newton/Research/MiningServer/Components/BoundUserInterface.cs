@@ -28,9 +28,27 @@ namespace Content.Shared.Newton.MiningServer.Components
     }
 
     [Serializable, NetSerializable]
+    public sealed class ConsoleSetServerModeMessage : BoundUserInterfaceMessage
+    {
+        public int ServerId;
+        public MiningServerMode Mode;
+        public ConsoleSetServerModeMessage(int serverId, MiningServerMode mode)
+        {
+            ServerId = serverId;
+            Mode = mode;
+        }
+    }
+
+    [Serializable, NetSerializable]
     public sealed class ConsoleSetServerPowerMessage : BoundUserInterfaceMessage
     {
-
+        public int ServerId;
+        public float Power;
+        public ConsoleSetServerPowerMessage(int serverId, float power)
+        {
+            ServerId = serverId;
+            Power = power;
+        }
     }
 
     [Serializable, NetSerializable]

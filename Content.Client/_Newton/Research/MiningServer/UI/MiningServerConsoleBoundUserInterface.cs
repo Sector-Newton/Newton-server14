@@ -1,8 +1,8 @@
+using Content.Shared.Newton.MiningServer.Components;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
 using Robust.Client.UserInterface;
 using Robust.Shared.Prototypes;
-using Content.Shared.Newton.MiningServer.Components;
 using JetBrains.Annotations;
 
 namespace Content.Client.Newton.Research.MiningServer.UI;
@@ -34,6 +34,16 @@ public sealed class MiningServerConsoleBoundUserInterface : BoundUserInterface
         _console.OnRefreshButtonPressed += () =>
         {
             SendMessage(new ConsoleGetServerListMessage());
+        };
+
+        _console.OnPowerSetSliderReleased += (id, power) =>
+        {
+            SendMessage(new ConsoleSetServerPowerMessage(id, power));
+        };
+
+        _console.OnModeSetButtonPressed += (id, mode) =>
+        {
+            SendMessage(new ConsoleSetServerModeMessage(id, mode));
         };
     }
 

@@ -117,6 +117,7 @@
   tier: 2
   cost: 10000
   recipeUnlocks:
+  - MiningServerConsoleCircuitboard
   - MiningServerCircuitboard
   - UpgraderDiskT1
   technologyPrerequisites:

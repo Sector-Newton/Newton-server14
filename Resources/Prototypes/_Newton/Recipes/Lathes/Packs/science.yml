@@ -17,6 +17,7 @@
 - type: latheRecipePack
   id: MiningServerPack
   recipes:
+  - MiningServerConsoleCircuitboard
   - MiningServerCircuitboard
   - UpgraderDiskT1
   - UpgraderDiskT2

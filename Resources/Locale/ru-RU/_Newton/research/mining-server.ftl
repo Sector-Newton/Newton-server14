@@ -16,9 +16,24 @@ mining-server-temperature-text = Температура сервера: { $tempK
 
 # console
 
+ent-MiningServerConsole = Консоль управления серверами
+    .desc = Консоль, которая позволяет управлять вычислительными серверами. Так-же печатает диски данных на продажу.
+ent-MiningServerConsoleCircuitboard = Консоль управления серверами (машинная плата)
+    .desc = Машинная плата для консоли управления серверами.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+
 mining-server-console-data-label-null = Данные: 0
 mining-server-console-data-label = Данные: { $data }
 mining-server-console-title = Консоль управления вычислительными серверами
 mining-server-console-refresh-button = Обновить
 mining-server-console-print-button = Печать
 mining-server-console-server-button = Сервер
+
+mining-server-console-card-id-value = ID: #{ $id }
+mining-server-console-card-temperature-value = Температура: { $tempK }K ({ $tempC }°C)
+mining-server-console-card-power-value = { $power }%
+
+mining-server-console-card-power-label = Мощность:
+mining-server-console-card-mode-label = Режим:
+mining-server-console-card-mode-points-label = Очки
+mining-server-console-card-mode-data-label = Данные

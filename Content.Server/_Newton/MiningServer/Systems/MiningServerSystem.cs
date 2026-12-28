@@ -36,6 +36,8 @@ public sealed partial class MiningServerSystem : EntitySystem
         SubscribeLocalEvent<MiningServerConsoleComponent, ResearchServerPointsChangedEvent>(OnPointsChanged);
         SubscribeLocalEvent<MiningServerConsoleComponent, ResearchServerDataChangedEvent>(OnDataChanged);
         SubscribeLocalEvent<MiningServerConsoleComponent, ResearchClientServerSelectedMessage>(OnServerSelected);
+        SubscribeLocalEvent<MiningServerConsoleComponent, ConsoleSetServerPowerMessage>(OnSetServerPower);
+        SubscribeLocalEvent<MiningServerConsoleComponent, ConsoleSetServerModeMessage>(OnSetServerMode);
     }
 
     // private void OnExamine(Entity<MiningServerComponent> ent, ref ExaminedEvent args)
@@ -178,6 +180,24 @@ public sealed partial class MiningServerSystem : EntitySystem
         Dirty(source.Owner, component);
     }
 
+    private void OnSetServerPower(Entity<MiningServerConsoleComponent> ent, ref ConsoleSetServerPowerMessage args)
+    {
+        if (GetServer(args.ServerId) is not { } server)
+            return;
+
+        server.Comp.Power = args.Power;
+        Dirty(server);
+    }
+
+    private void OnSetServerMode(Entity<MiningServerConsoleComponent> ent, ref ConsoleSetServerModeMessage args)
+    {
+        if (GetServer(args.ServerId) is not { } server)
+            return;
+
+        server.Comp.Mode = args.Mode;
+        Dirty(server);
+    }
+
     private void OnGetServerListMessage(Entity<MiningServerConsoleComponent> ent, ref ConsoleGetServerListMessage args)
     {
         if (!_ui.IsUiOpen(ent.Owner, MiningServerConsoleUiKey.Key))
@@ -249,6 +269,18 @@ public sealed partial class MiningServerSystem : EntitySystem
         }
 
         return list;
+    }
+
+    private Entity<MiningServerComponent>? GetServer(int id)
+    {
+        var query = EntityQueryEnumerator<MiningServerComponent>();
+        while (query.MoveNext(out var uid, out var component))
+        {
+            if (component.Id == id)
+                return (uid, component);
+        }
+
+        return null;
     }
 
     public bool CanProduce(Entity<MiningServerComponent> source)
