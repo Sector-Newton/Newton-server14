@@ -55,6 +55,7 @@ public sealed partial class NewResearchConsoleItem : LayoutContainer
             ResearchStatus.Available => (Color.FromHex("#7c7d2a"), Color.FromHex("#ecfa52"), Color.FromHex("#e8fa25")),
             ResearchStatus.Prerequisites => (Color.FromHex("#6b572f"), Color.FromHex("#fad398"), Color.FromHex("#cca031")),
             ResearchStatus.Unavailable => (Color.DarkRed, Color.PaleVioletRed, Color.Crimson),
+            _ => (Color.DarkRed, Color.PaleVioletRed, Color.Crimson),
         };
 
         SetColor();

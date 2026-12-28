@@ -49,6 +49,7 @@ public sealed partial class TechnologyInfoPanel : Control
             ResearchStatus.Available => "green",
             ResearchStatus.Unavailable => "red",
             ResearchStatus.Prerequisites => "red",
+            _ => "red",
         };
 
         var costMessage = new FormattedMessage();
