@@ -148,3 +148,41 @@
   - type: Solution
     solution:
         maxVol: 300
+
+- type: entity
+  parent: BaseComputer
+  id: MiningServerConsole
+  name: mining server console
+  description: for remote control mining servers
+  components:
+  - type: MiningServerConsole
+  - type: ResearchClient
+  - type: ActivatableUI
+    key: enum.MiningServerConsoleUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.MiningServerConsoleUiKey.Key:
+        type: MiningServerConsoleBoundUserInterface
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+  - type: Computer
+    board: MiningServerConsoleCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#39b8ee"
+  - type: GuideHelp
+    guides:
+    - MiningServerGuide
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: MiningServerConsoleCircuitboard
+  name: mining server console machine board
+  description: A machine printed circuit board for an mining server console.
+  components:
+  - type: Sprite
+    state: science
+  - type: ComputerBoard
+    prototype: MiningServerConsole

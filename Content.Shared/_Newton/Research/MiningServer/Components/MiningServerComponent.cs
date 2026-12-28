@@ -9,6 +9,10 @@ namespace Content.Shared.Newton.MiningServer.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class MiningServerComponent : Component
 {
+    [AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public int Id;
+
     [DataField]
     public Dictionary<ProtoId<ReagentPrototype>, float> Coolants = new()
     {
