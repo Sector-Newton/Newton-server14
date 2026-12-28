@@ -1,37 +1,204 @@
-# Tier 1
+# INDUSTRIAL
 
 - type: technology
-  id: RCDandRPD
-  name: research-technology-RCDandRPD
+  id: BasicTools
+  name: research-technology-basic-tools
+  uiPos: 3, 0
   icon:
-    sprite: _Newton/Objects/Tools/rpd.rsi
+    sprite: Objects/Tools/crowbar.rsi
     state: icon
   discipline: Industrial
   tier: 1
-  cost: 8000
+  cost: 1000
   recipeUnlocks:
-  - RCD
-  - RPD
-  - RCDAmmo
-  - RPDAmmo
-
-# Tier 2
+    - VoiceSensor
+    - Wirecutter
+    - Screwdriver
+    - Welder
+    - Wrench
+    - CrowbarGreen
+    - Multitool
+    - NetworkConfigurator
+    - Signaller
+    - SprayPainter
+    - SprayPainterAmmo
+    - FlashlightLantern
+    - HandheldGPSBasic
+    - TRayScanner
+    - UtilityBelt
+    - ClothingOuterVestTank
+    - HandheldStationMap
+    - ClothingHeadHatWelding
+    - ClothingHeadHatCone
+    - GasAnalyzer
 
 - type: technology
-  id: Silo
-  name: research-technology-silo
+  id: BasicEngineering
+  name: research-technology-basic-engineering
+  uiPos: 3, -1
   icon:
-    sprite: Structures/Machines/silo.rsi
-    state: silo
+    sprite: Structures/Machines/circuit_imprinter.rsi
+    state: building
+  discipline: Industrial
+  tier: 1
+  cost: 2000
+  recipeUnlocks:
+  - ProtolatheMachineCircuitboard
+  - AutolatheMachineCircuitboard
+  - CircuitImprinterMachineCircuitboard
+  - CutterMachineCircuitboard
+  - Igniter
+  - ModularReceiver
+  - MicroManipulatorStockPart
+  - ConveyorBeltAssembly
+  - SpaceHeaterMachineCircuitBoard
+  - LightTube
+  - LedLightTube
+  - SodiumLightTube
+  - ExteriorLightTube
+  - LightBulb
+  - LedLightBulb
+  - DimLightBulb
+  - WarmLightBulb
+  technologyPrerequisites:
+  - BasicTools
+
+- type: technology
+  id: Electronics
+  name: research-technology-electronics
+  uiPos: 2, -1
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: mainboard
+  discipline: Industrial
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - IntercomElectronics
+  - FirelockElectronics
+  - DoorElectronics
+  - AirAlarmElectronics
+  - StationMapElectronics
+  - FireAlarmElectronics
+  - MailingUnitElectronics
+  - SignalTimerElectronics
+  - APCElectronics
+  - SubstationMachineCircuitboard
+  - WallmountSubstationElectronics
+  - FreezerElectronics
+  - CableStack
+  - CableMVStack
+  - CableHVStack
+  technologyPrerequisites:
+  - BasicEngineering
+
+- type: technology
+  id: ManipulateEnergy
+  name: research-technology-manipulate-energy
+  uiPos: 2, -2
+  icon:
+    sprite: Structures/Power/smes.rsi
+    state: smes
+  discipline: Industrial
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - PowerCellSmall
+  - PowerCellMedium
+  - SolarAssemblyFlatpack
+  - SolarControlComputerCircuitboard
+  - SolarTrackerElectronics
+  - SMESMachineCircuitboard
+  - PortableGeneratorJrPacmanMachineCircuitboard
+  - CellRechargerCircuitboard
+  - WeaponCapacitorRechargerCircuitboard
+  - PortableGeneratorPacmanMachineCircuitboard
+  - PowerComputerCircuitboard
+  technologyPrerequisites:
+  - Electronics
+
+- type: technology
+  id: HoloProjectors
+  name: research-technology-holo-projectors
+  uiPos: 5, -1
+  icon:
+    sprite: Objects/Devices/Holoprojectors/atmos.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 5000
+  recipeUnlocks:
+  - Holoprojector
+  - HoloprojectorSecurity
+  - HolofanProjector
+  - HoloprojectorField
+  technologyPrerequisites:
+  - BasicEngineering
+
+- type: technology
+  id: ExperimentalTools
+  name: research-technology-experimental-tools
+  uiPos: 6, -2
+  icon:
+    sprite: Objects/Tools/jaws_of_life.rsi
+    state: jaws_pry
+  discipline: Industrial
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - PowerDrill
+  - WelderExperimental
+  - JawsOfLife
+  - ClothingHandsGlovesColorYellow
+  technologyPrerequisites:
+  - HoloProjectors
+  - AdvancedEngineering
+
+- type: technology
+  id: AdvancedEngineering
+  name: research-technology-advanced-engineering
+  uiPos: 3, -3
+  icon:
+    sprite: Structures/Machines/protolathe_hypercon.rsi
+    state: building
   discipline: Industrial
   tier: 2
   cost: 10000
   recipeUnlocks:
-  - MaterialSiloMachineCircuitboard
+  - AutolatheHyperConvectionMachineCircuitboard
+  - ProtolatheHyperConvectionMachineCircuitboard
+  - CircuitImprinterHyperConvectionMachineCircuitboard
+  - FlatpackerMachineCircuitboard
+  technologyPrerequisites:
+  - BasicEngineering
+
+- type: technology
+  id: AdvancedEnergy
+  name: research-technology-advanced-energy
+  uiPos: 2, -3
+  icon:
+    sprite: Structures/Power/smes.rsi
+    state: advancedsmes
+  discipline: Industrial
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - PortableGeneratorSuperPacmanMachineCircuitboard
+  - SMESAdvancedMachineCircuitboard
+  - TurboItemRechargerCircuitboard
+  - PowerCellHigh
+  - PowerCellHyper
+  - TeslaCoilFlatpack
+  - RadiationCollectorFlatpack
+  - PowerCageRechargerCircuitboard
+  technologyPrerequisites:
+  - AdvancedEngineering
+  - ManipulateEnergy
 
 - type: technology
   id: Huds
   name: research-technology-huds
+  uiPos: 7, -2
   icon:
     sprite: Clothing/Eyes/Hud/medsec.rsi
     state: icon
@@ -44,5 +211,212 @@
   - ClothingEyesHudCommand
   - ClothingEyesHudMedSec
   - ClothingEyesHudDiagnostic
+  technologyPrerequisites:
+  - ExperimentalTools
 
-# Tier 3
+- type: technology
+  id: AtmosTechnology
+  name: research-technology-atmos-technology
+  uiPos: 6, -3
+  icon:
+    sprite: Structures/Piping/Atmospherics/thermomachine.rsi
+    state: freezerOff
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - PortableScrubberMachineCircuitBoard
+  - HellfireFreezerMachineCircuitBoard
+  - GasRecyclerMachineCircuitboard
+  - ThermomachineFreezerMachineCircuitBoard
+  - AtmosMonitoringComputerCircuitboard
+  technologyPrerequisites:
+  - AdvancedEngineering
+
+- type: technology
+  id: EngineeringInstruments
+  name: research-technology-holo-engineering-instruments
+  uiPos: 6, -1
+  icon:
+    sprite: Objects/Tools/rcd.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - RCD
+  - RPD
+  - RCDAmmo
+  - RPDAmmo
+  technologyPrerequisites:
+  - HoloProjectors
+
+- type: technology
+  id: IndistrialBoots
+  name: research-technology-indistrial-boots
+  uiPos: 7, -1
+  icon:
+    sprite: Clothing/Shoes/Boots/magboots.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - ClothingShoesBootsMag
+  - ClothingShoesBootsMagSci
+  - ClothingShoesBootsMoon
+  - ClothingShoesBootsJump
+  technologyPrerequisites:
+  - EngineeringInstruments
+
+- type: technology
+  id: SingularityEnergy
+  name: research-technology-singularity-energy
+  uiPos: 2, -4
+  icon:
+    sprite: Structures/Power/Generation/Singularity/generator.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - SingularityGeneratorFlatpack
+  - TeslaGeneratorFlatpack
+  - EmitterCircuitboard
+  - ContainmentFieldGeneratorFlatpack
+  technologyPrerequisites:
+  - AdvancedEngineering
+  - AdvancedEnergy
+
+- type: technology
+  id: Shuttle
+  name: research-technology-shuttle
+  uiPos: 7, -3
+  icon:
+    sprite: Structures/Shuttles/thruster.rsi
+    state: base
+  discipline: Industrial
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - ShuttleConsoleCircuitboard
+  - RadarConsoleCircuitboard
+  - ThrusterMachineCircuitboard
+  - GyroscopeMachineCircuitboard
+  - MiniGravityGeneratorCircuitboard
+  technologyPrerequisites:
+  - AtmosTechnology
+
+- type: technology
+  id: Telecom
+  name: research-technology-telecom
+  uiPos: 4, -2
+  icon:
+    sprite: Structures/Machines/holopad.rsi
+    state: base
+  discipline: Industrial
+  tier: 2
+  cost: 12500
+  recipeUnlocks:
+  - SurveillanceCameraRouterCircuitboard
+  - SurveillanceCameraWirelessRouterCircuitboard
+  - TelecomServerCircuitboard
+  - HolopadMachineCircuitboard
+  - CrewMonitoringServerMachineCircuitboard
+  - ResearchAndDevelopmentServerMachineCircuitboard
+  - CommsComputerCircuitboard
+  technologyPrerequisites:
+  - BasicEngineering
+
+# CARGO
+
+- type: technology
+  id: BasicMining
+  name: research-technology-basic-mining
+  uiPos: -3, 0
+  icon:
+    sprite: Objects/Weapons/Melee/pickaxe.rsi
+    state: pickaxe
+  discipline: Industrial
+  tier: 1
+  cost: 1000
+  recipeUnlocks:
+  - AppraisalTool
+  - Pickaxe
+  - UtilityKnife
+  - OreProcessorMachineCircuitboard
+  - SalvageMagnetMachineCircuitboard
+
+- type: technology
+  id: MiningInstruments
+  name: research-technology-mining-instruments
+  uiPos: -3, -1
+  icon:
+    sprite: Objects/Tools/handdrill.rsi
+    state: handdrill
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - MiningDrill
+  - RadioHandheld
+  - HandheldGPSBasic
+  - HandHeldMassScanner
+  - MineralScannerEmpty
+  - SalvageExpeditionsComputerCircuitboard
+  - ShuttleGunKineticCircuitboard
+  technologyPrerequisites:
+  - BasicMining
+
+- type: technology
+  id: BluespaceCargoTransport
+  name: research-technology-bluespace-cargo-transport
+  uiPos: -2, -1
+  icon:
+    sprite: Structures/cargo_telepad.rsi
+    state: display
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - CargoTelepadMachineCircuitboard
+  technologyPrerequisites:
+  - MiningInstruments
+  - BluespaceTechnology
+
+- type: technology
+  id: ProtoKineticAccelerator
+  name: research-technology-proto-kinetic-accelerator
+  uiPos: -4, -1
+  icon:
+    sprite: Objects/Weapons/Guns/Basic/kinetic_accelerator.rsi
+    state: icon
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - WeaponProtoKineticAccelerator
+  - PKAUpgradeDamage
+  - PKAUpgradeRange
+  - PKAUpgradeFireRate
+  technologyPrerequisites:
+  - MiningInstruments
+
+- type: technology
+  id: AdvancedMining
+  name: research-technology-advanced-mining
+  uiPos: -3, -3
+  icon:
+    sprite: Structures/Machines/ore_processor_industrial.rsi
+    state: icon
+  discipline: Industrial
+  tier: 3
+  cost: 20000
+  recipeUnlocks:
+  - AdvancedMineralScannerEmpty
+  - MiningDrillDiamond
+  - OreBagOfHolding
+  - MaterialSiloMachineCircuitboard
+  - OreProcessorIndustrialMachineCircuitboard
+  technologyPrerequisites:
+  - BasicMining

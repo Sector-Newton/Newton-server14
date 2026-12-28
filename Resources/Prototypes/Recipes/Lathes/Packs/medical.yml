@@ -101,6 +101,7 @@
   - LauncherSyringe
   - MiniSyringe
   - AdvancedJetInjector
+  - DefibrillatorCompact # SN
 
 - type: latheRecipePack
   id: MedicalBoards

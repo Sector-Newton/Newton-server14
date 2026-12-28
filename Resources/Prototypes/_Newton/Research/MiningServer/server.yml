@@ -65,7 +65,7 @@
   - type: PowerSwitch
   - type: MiningServer
     basepoints: 20
-    slot: "disk"
+    basedata: 1
   - type: ItemSlots
     slots:
         disk:
@@ -73,6 +73,17 @@
           whitelist:
             components:
             - UpgraderDisk
+  - type: SolutionManager
+    solutions:
+    - SolutionServerCoolant
+  - type: RefillableSolution
+    solution: coolant
+  - type: DrainableSolution
+    solution: coolant
+  - type: Spillable
+    solution: coolant
+  - type: ExaminableSolution
+    solution: coolant
   - type: AmbientOnPowered
   - type: AmbientSound
     volume: -9
@@ -97,6 +108,9 @@
       machine_board: !type:Container
       machine_parts: !type:Container
       disk: !type:ContainerSlot { }
+  - type: GuideHelp
+    guides:
+    - MiningServer
 
 - type: entity
   id: MiningServerCircuitboard
@@ -117,3 +131,58 @@
       Manipulator: 10
       Gold: 15
       Silver: 15
+
+- type: entity
+  abstract: true
+  parent: Solution
+  id: SolutionCoolant
+  components:
+  - type: Solution
+    id: coolant
+
+- type: entity
+  parent: SolutionCoolant
+  id: SolutionServerCoolant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    solution:
+        maxVol: 300
+
+- type: entity
+  parent: BaseComputer
+  id: MiningServerConsole
+  name: mining server console
+  description: for remote control mining servers
+  components:
+  - type: MiningServerConsole
+  - type: ResearchClient
+  - type: ActivatableUI
+    key: enum.MiningServerConsoleUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.MiningServerConsoleUiKey.Key:
+        type: MiningServerConsoleBoundUserInterface
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+  - type: Computer
+    board: MiningServerConsoleCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#39b8ee"
+  - type: GuideHelp
+    guides:
+    - MiningServer
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: MiningServerConsoleCircuitboard
+  name: mining server console machine board
+  description: A machine printed circuit board for an mining server console.
+  components:
+  - type: Sprite
+    state: science
+  - type: ComputerBoard
+    prototype: MiningServerConsole

@@ -1,0 +1,4 @@
+- type: guideEntry
+  id: MiningServer
+  name: guide-entry-mining-server
+  text: "/ServerInfo/_Newton/Guidebook/Science/MiningServer.xml"

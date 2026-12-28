@@ -14,3 +14,11 @@
   materials:
     Steel: 1000
     Plastic: 500
+
+- type: latheRecipe
+  id: DefibrillatorCompact
+  result: DefibrillatorCompact
+  completetime: 4
+  materials:
+    Steel: 300
+    Gold: 300

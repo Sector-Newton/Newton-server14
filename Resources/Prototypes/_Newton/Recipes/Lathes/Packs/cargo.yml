@@ -1,0 +1,7 @@
+- type: latheRecipePack
+  id: CargoDynamic
+  recipes:
+  - AppraisalTool
+  - Pickaxe
+  - UtilityKnife
+  - RadioHandheld

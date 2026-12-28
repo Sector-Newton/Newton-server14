@@ -91,3 +91,8 @@
   - TelecomServerCircuitboard
   - SMESAdvancedMachineCircuitboard
   - HolopadMachineCircuitboard
+  # SN-start
+  - SpaceHeaterMachineCircuitBoard
+  - AtmosMonitoringComputerCircuitboard
+  - PowerComputerCircuitboard
+  # SN-end

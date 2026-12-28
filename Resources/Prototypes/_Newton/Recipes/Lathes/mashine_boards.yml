@@ -14,3 +14,122 @@
   parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
   id: MiningServerCircuitboard
   result: MiningServerCircuitboard
+
+# Mining Server console
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: MiningServerConsoleCircuitboard
+  result: MiningServerConsoleCircuitboard
+
+# Radiation Collector
+- type: latheRecipe
+  id: RadiationCollectorFlatpack
+  result: RadiationCollectorFlatpack
+  completetime: 2
+  materials:
+    Steel: 500
+    Plastic: 500
+    PlasmaGlass: 1000
+
+- type: entity
+  id: RadiationCollectorCircuitboard
+  parent: BaseMachineCircuitboard
+  name: radiation collector machine board
+  description: A machine printed circuit board for radiation Collector.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: RadiationCollector
+    stackRequirements:
+      Plasma: 5
+
+# Solar Assembly Flatpack
+- type: latheRecipe
+  id: SolarAssemblyFlatpack
+  result: SolarAssemblyFlatpack
+  completetime: 4
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+# Tesla Coil Flatpack
+- type: latheRecipe
+  id: TeslaCoilFlatpack
+  result: TeslaCoilFlatpack
+  completetime: 2
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Gold: 500
+
+# Singularity Generator Flatpack
+- type: latheRecipe
+  id: SingularityGeneratorFlatpack
+  result: SingularityGeneratorFlatpack
+  completetime: 10
+  materials:
+    Steel: 1000
+    Plastic: 1000
+    Glass: 500
+    Silver: 1000
+    Gold: 1000
+    Plasma: 500
+
+# Tesla Generator Flatpack
+- type: latheRecipe
+  id: TeslaGeneratorFlatpack
+  result: TeslaGeneratorFlatpack
+  completetime: 10
+  materials:
+    Steel: 1000
+    Plastic: 1000
+    Glass: 500
+    Silver: 1000
+    Gold: 1000
+    Plasma: 500
+
+# Crew Monitoring
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: CrewMonitoringServerMachineCircuitboard
+  result: CrewMonitoringServerMachineCircuitboard
+
+# Research And Development Server
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: ResearchAndDevelopmentServerMachineCircuitboard
+  result: ResearchAndDevelopmentServerMachineCircuitboard
+
+# Comms Computer
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: CommsComputerCircuitboard
+  result: CommsComputerCircuitboard
+
+# Atmos Monitoring Computer
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: AtmosMonitoringComputerCircuitboard
+  result: AtmosMonitoringComputerCircuitboard
+
+# Power Computer
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: PowerComputerCircuitboard
+  result: PowerComputerCircuitboard
+
+# Containment Field Generator Flatpack
+- type: latheRecipe
+  id: ContainmentFieldGeneratorFlatpack
+  result: ContainmentFieldGeneratorFlatpack
+  completetime: 10
+  materials:
+    Steel: 500
+    Plastic: 250
+    Glass: 500
+    Silver: 200
+    Gold: 200
+    Plasma: 200

@@ -1,0 +1,29 @@
+- type: reagent
+  id: ServerCoolant
+  name: reagent-name-server-coolant
+  group: Special
+  desc: reagent-desc-server-coolant
+  physicalDesc: reagent-physical-desc-server-coolant
+  allowedDepartments:
+  - Science
+  - Engineering
+  flavor: bitter
+  color: "#00e5ff"
+  boilingPoint: 150.0
+  meltingPoint: -80.0
+  specificHeat: 5.0
+  metabolisms:
+    Digestion:
+      metabolismRate: 0.25
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1.5
+            Cold: 1.0

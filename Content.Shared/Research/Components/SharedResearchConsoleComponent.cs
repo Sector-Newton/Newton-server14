@@ -1,4 +1,5 @@
 using Robust.Shared.Serialization;
+using Content.Shared.Newton.Research; // Newton
 
 namespace Content.Shared.Research.Components
 {
@@ -29,9 +30,13 @@ namespace Content.Shared.Research.Components
     public sealed class ResearchConsoleBoundInterfaceState : BoundUserInterfaceState
     {
         public int Points;
-        public ResearchConsoleBoundInterfaceState(int points)
+        public int Data; // Newton
+        public Dictionary<string, ResearchStatus> ResearchStatus; // Newton
+        public ResearchConsoleBoundInterfaceState(int points, int data, Dictionary<string, ResearchStatus> researchStatus) // Newton
         {
             Points = points;
+            Data = data; // Newton
+            ResearchStatus = researchStatus; // Newton
         }
     }
 }

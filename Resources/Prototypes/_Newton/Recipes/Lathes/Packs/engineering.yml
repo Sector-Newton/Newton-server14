@@ -1,0 +1,59 @@
+- type: latheRecipePack
+  id: PowerGenerationPack
+  recipes:
+  - RadiationCollectorFlatpack
+  - SolarAssemblyFlatpack
+  - TeslaCoilFlatpack
+  - SingularityGeneratorFlatpack
+  - TeslaGeneratorFlatpack
+  - ContainmentFieldGeneratorFlatpack
+
+- type: latheRecipePack
+  id: ToolsDynamic
+  recipes:
+  - VoiceSensor
+  - Wirecutter
+  - Screwdriver
+  - Welder
+  - Wrench
+  - CrowbarGreen
+  - Multitool
+  - NetworkConfigurator
+  - Signaller
+  - SprayPainter
+  - SprayPainterAmmo
+  - FlashlightLantern
+  - HandheldGPSBasic
+  - TRayScanner
+  - UtilityBelt
+  - ClothingOuterVestTank
+  - HandheldStationMap
+  - ClothingHeadHatWelding
+  - ClothingHeadHatCone
+  - RadioHandheld
+
+- type: latheRecipePack
+  id: ElectronicsDynamic
+  recipes:
+  - IntercomElectronics
+  - FirelockElectronics
+  - DoorElectronics
+  - AirAlarmElectronics
+  - StationMapElectronics
+  - FireAlarmElectronics
+  - MailingUnitElectronics
+  - SignalTimerElectronics
+  - APCElectronics
+  - SMESMachineCircuitboard
+  - SubstationMachineCircuitboard
+  - WallmountSubstationElectronics
+  - CellRechargerCircuitboard
+  - WeaponCapacitorRechargerCircuitboard
+  - FreezerElectronics
+
+- type: latheRecipePack
+  id: AtmosDynamic
+  recipes:
+  - AirTank
+  - GasAnalyzer
+  - HolofanProjector

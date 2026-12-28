@@ -17,6 +17,7 @@
 - type: latheRecipePack
   id: MiningServerPack
   recipes:
+  - MiningServerConsoleCircuitboard
   - MiningServerCircuitboard
   - UpgraderDiskT1
   - UpgraderDiskT2
@@ -29,3 +30,13 @@
   - RPD
   - RCDAmmo
   - RPDAmmo
+
+# - type: latheRecipePack
+#   id: ScienceBoardsDynamic
+#   recipes:
+#   - ProtolatheMachineCircuitboard
+#   - AutolatheMachineCircuitboard
+#   - CircuitImprinterMachineCircuitboard
+#   - ExosuitFabricatorMachineCircuitboard
+#   - CutterMachineCircuitboard
+#   - BorgChargerCircuitboard

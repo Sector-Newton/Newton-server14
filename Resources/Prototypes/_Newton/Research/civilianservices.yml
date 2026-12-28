@@ -1,0 +1,219 @@
+# Tier 1
+
+- type: technology
+  id: Hydroponics
+  name: research-technology-basic-hydroponics
+  uiPos: 3, 0
+  icon:
+    sprite: Structures/Machines/seed_extractor.rsi
+    state: seedextractor
+  discipline: CivilianServices
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - SeedExtractorMachineCircuitboard
+  - HydroponicsTrayMachineCircuitboard
+  - ReagentGrinderIndustrialMachineCircuitboard
+  
+
+- type: technology
+  id: CivilianCircuitboards
+  name: research-technology-civilian-circuitboards
+  uiPos: 4, -1
+  icon:
+    sprite: Structures/Machines/computers.rsi
+    state: television
+  discipline: CivilianServices
+  tier: 1
+  cost: 7500
+  recipeUnlocks:
+    - ComputerTelevisionCircuitboard
+    - SynthesizerInstrument
+    - DawInstrumentMachineCircuitboard
+    - MassMediaCircuitboard
+    - JukeboxCircuitBoard
+    - SurveillanceWirelessCameraMovableCircuitboard
+    - SurveillanceWirelessCameraAnchoredCircuitboard
+    - SurveillanceCameraMonitorCircuitboard
+    - SurveillanceWirelessCameraMonitorCircuitboard
+  technologyPrerequisites:
+  - Hydroponics
+
+- type: technology
+  id: MeatManipulation
+  name: research-technology-meat-manipulation
+  uiPos: 3, -1
+  icon:
+    sprite: Structures/Machines/fat_sucker.rsi
+    state: display
+  discipline: CivilianServices
+  tier: 1
+  cost: 7500
+  recipeUnlocks:
+  - FatExtractorMachineCircuitboard
+  - BiofabricatorMachineCircuitboard
+  - BiomassReclaimerMachineCircuitboard
+  technologyPrerequisites:
+  - Hydroponics
+
+# Tier 2
+
+- type: technology
+  id: FauxAstroTiles
+  name: research-technology-faux-astro-tiles
+  uiPos: 3, -2
+  icon:
+    sprite: Objects/Tiles/tile.rsi
+    state: astroice
+  discipline: CivilianServices
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - FauxTileAstroGrass
+  - FauxTileMowedAstroGrass
+  - FauxTileJungleAstroGrass
+  - FauxTileDarkAstroGrass
+  - FauxTileAstroIce
+  - FauxTileAstroSnow
+  - FauxTileAstroAsteroidSand
+  - FauxTileAstroAsteroidSandBorderless
+  - FauxTileDesertAstroSand
+  - FauxTileAstroIronsand
+  - FauxTileAstroIronsandBorderless
+  technologyPrerequisites:
+  - MeatManipulation
+
+- type: technology
+  id: ChemicalSynthesis
+  name: research-technology-chemical-synthesis
+  uiPos: -3, 0
+  icon:
+    sprite: Structures/Machines/mixer.rsi
+    state: mixer_empty
+  discipline: CivilianServices
+  tier: 2
+  cost: 5000
+  recipeUnlocks:
+  - ElectrolysisUnitMachineCircuitboard
+  - CentrifugeMachineCircuitboard
+  - ChemDispenserMachineCircuitboard
+  - ChemMasterMachineCircuitboard
+  - CondenserMachineCircuitBoard
+  - HotplateMachineCircuitboard
+
+- type: technology
+  id: BiochemicalStasis
+  name: research-technology-biochemical-stasis
+  uiPos: -4, -1
+  icon:
+    sprite: Structures/Machines/stasis_bed.rsi
+    state: icon
+  discipline: CivilianServices
+  tier: 2
+  cost: 7500
+  recipeUnlocks:
+  - StasisBedMachineCircuitboard
+  - CryoPodMachineCircuitboard
+  - CryostasisBeaker
+  - SyringeCryostasis
+  technologyPrerequisites:
+  - ChemicalSynthesis
+
+- type: technology
+  id: AdvancedMedicalTools
+  name: research-technology-advanced-medical-tools
+  uiPos: -2, -1
+  icon:
+    sprite: Objects/Specific/Medical/defibsmall.rsi
+    state: icon
+  discipline: CivilianServices
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - AdvancedJetInjector
+  - DefibrillatorCompact
+  technologyPrerequisites:
+  - ChemicalSynthesis
+
+- type: technology
+  id: AdvancedCleaning
+  name: research-technology-advanced-cleaning
+  uiPos: 2, -1
+  icon:
+    sprite: Objects/Specific/Janitorial/advmop.rsi
+    state: advmop
+  discipline: CivilianServices
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - AdvMopItem
+  - MegaSprayBottle
+  - TrashBagHolding
+  technologyPrerequisites:
+  - Hydroponics
+
+- type: technology
+  id: AdvancedSpray
+  name: research-technology-advanced-spray
+  uiPos: 1, -2
+  icon:
+    sprite: Objects/Weapons/Guns/Basic/spraynozzle.rsi
+    state: icon
+  discipline: CivilianServices
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - WeaponSprayNozzle
+  - ClothingBackpackWaterTank
+  technologyPrerequisites:
+  - AdvancedCleaning
+
+- type: technology
+  id: PushHorn
+  name: research-technology-clowning-utilities
+  uiPos: 5, -2
+  icon:
+    sprite: Objects/Fun/push_horn.rsi
+    state: icon
+  discipline: CivilianServices
+  tier: 2
+  cost: 2000
+  recipeUnlocks:
+  - PushHorn
+  technologyPrerequisites:
+  - CivilianCircuitboards
+
+# Tier 3
+
+- type: technology
+  id: BluespaceChemistry
+  name: research-technology-bluespace-chemistry
+  uiPos: -3, -2
+  icon:
+    sprite: Objects/Specific/Chemistry/beaker_bluespace.rsi
+    state: beakerbluespace
+  discipline: CivilianServices
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - BluespaceBeaker
+  - SyringeBluespace
+  technologyPrerequisites:
+  - LauncherSyringe
+  - BluespaceTechnology
+
+- type: technology
+  id: LauncherSyringe
+  name: research-technology-launcher-syringe
+  uiPos: -3, -1
+  icon:
+    sprite: Objects/Weapons/Guns/Cannons/syringe_gun.rsi
+    state: syringe_gun
+  discipline: CivilianServices
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - LauncherSyringe
+  - MiniSyringe
+  technologyPrerequisites:
+  - ChemicalSynthesis
