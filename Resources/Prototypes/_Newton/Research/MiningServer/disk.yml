@@ -11,6 +11,9 @@
   - type: UpgraderDisk
     pointsadd: 10
     dataadd: 1
+  - type: GuideHelp
+    guides:
+    - MiningServer
 
 - type: entity
   parent: BaseUpgraderDisk
@@ -24,7 +27,7 @@
     - state: datadisk_label
   - type: UpgraderDisk
     pointsadd: 10
-    dataadd: 1
+    dataadd: 5
     energyadd: 0
 
 - type: entity
@@ -44,7 +47,7 @@
       visible: true
   - type: UpgraderDisk
     pointsadd: 20
-    dataadd: 2
+    dataadd: 10
     energyadd: 0
 
 - type: entity
@@ -64,5 +67,32 @@
       visible: true
   - type: UpgraderDisk
     pointsadd: 40
-    dataadd: 3
+    dataadd: 15
     energyadd: 0
+
+- type: entity
+  parent: BaseItem
+  id: ResearchDataDisk
+  name: data disk (5000)
+  description: A disk for the sell in cargo
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Research/researchdisk.rsi
+    state: icon
+  - type: ResearchDataDisk
+  - type: StaticPrice
+    price: 50000
+  - type: GuideHelp
+    guides:
+    - MiningServer
+
+- type: entity
+  parent: ResearchDataDisk
+  id: ResearchDataDisk10
+  name: data disk (10000)
+  description: A disk for the sell in cargo
+  components:
+  - type: ResearchDataDisk
+    data: 10000
+  - type: StaticPrice
+    price: 100000

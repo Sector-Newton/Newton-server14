@@ -58,6 +58,16 @@ namespace Content.Shared.Newton.MiningServer.Components
     }
 
     [Serializable, NetSerializable]
+    public sealed class MiningServerConsoleSendData : BoundUserInterfaceMessage
+    {
+        public int Data;
+        public MiningServerConsoleSendData(int data)
+        {
+            Data = data;
+        }
+    }
+
+    [Serializable, NetSerializable]
     public sealed class MiningServerConsoleBoundInterfaceState : BoundUserInterfaceState
     {
         public List<MiningServerData> Servers;

@@ -13,6 +13,8 @@ public sealed class MiningServerConsoleBoundUserInterface : BoundUserInterface
     [ViewVariables]
     private MiningServerConsole? _console;
 
+    private int _data;
+
     public MiningServerConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
     }
@@ -65,5 +67,20 @@ public sealed class MiningServerConsoleBoundUserInterface : BoundUserInterface
             return;
 
         _console?.UpdateState(castState);
+    }
+
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is MiningServerConsoleSendData msg)
+        {
+            _data = msg.Data;
+        }
+    }
+
+    public void UpdateData(List<MiningServerData> servers)
+    {
+        _console?.UpdateData(servers, _data);
     }
 }

@@ -35,6 +35,43 @@ public sealed partial class MiningServerConsole : FancyWindow
         Entity = entity;
     }
 
+    public void UpdateData(List<MiningServerData> servers, int data)
+    {
+        var amountMsg = new FormattedMessage();
+        amountMsg.AddMarkupOrThrow(Loc.GetString("mining-server-console-data-label",
+            ("data", data)));
+        DataAmountLabel.SetMessage(amountMsg);
+
+        var activeIds = servers.Select(s => s.Id).ToHashSet();
+        foreach (var (id, card) in _cards.ToList())
+        {
+            if (!activeIds.Contains(id))
+            {
+                ServersContainer.RemoveChild(card);
+                _cards.Remove(id);
+            }
+        }
+
+        foreach (var server in servers)
+        {
+
+            if (_cards.TryGetValue(server.Id, out var oldCard))
+            {
+                oldCard.UpdateData(server);
+            }
+            else
+            {
+                var newCard = new MiningServerConsoleCard(server);
+
+                newCard.OnModeSet += mode => OnModeSetButtonPressed?.Invoke(server.Id, mode);
+                newCard.OnPowerSet += power => OnPowerSetSliderReleased?.Invoke(server.Id, power);
+
+                ServersContainer.AddChild(newCard);
+                _cards[server.Id] = newCard;
+            }
+        }
+    }
+
     public void UpdateState(MiningServerConsoleBoundInterfaceState state)
     {
         var amountMsg = new FormattedMessage();

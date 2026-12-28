@@ -6,7 +6,7 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared.Newton.MiningServer.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class MiningServerComponent : Component
 {
     [AutoNetworkedField]
@@ -27,7 +27,7 @@ public sealed partial class MiningServerComponent : Component
     public int BasePoints = 20;
 
     [DataField("basedata"), ViewVariables(VVAccess.ReadWrite)]
-    public int BaseData = 1;
+    public int BaseData = 10;
 
     [AutoNetworkedField]
     [DataField("mode"), ViewVariables(VVAccess.ReadWrite)]
