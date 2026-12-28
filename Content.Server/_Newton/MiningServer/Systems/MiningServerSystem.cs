@@ -32,30 +32,10 @@ public sealed partial class MiningServerSystem : SharedMiningServerSystem
 
         InitializeConsole();
 
-        // SubscribeLocalEvent<MiningServerComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<MiningServerComponent, ResearchServerGetPointsPerSecondEvent>(OnGetPointsPerSecond);
         SubscribeLocalEvent<MiningServerComponent, ResearchServerGetDataPerSecondEvent>(OnGetDataPerSecond);
         SubscribeLocalEvent<MiningServerComponent, ComponentStartup>(OnServerStartup);
-
-        // SubscribeLocalEvent<MiningServerConsoleComponent, ConsoleGetServerListMessage>(OnGetServerListMessage);
-        // SubscribeLocalEvent<MiningServerConsoleComponent, ResearchServerPointsChangedEvent>(OnPointsChanged);
-        // SubscribeLocalEvent<MiningServerConsoleComponent, ResearchServerDataChangedEvent>(OnDataChanged);
-        // SubscribeLocalEvent<MiningServerConsoleComponent, ResearchClientServerSelectedMessage>(OnServerSelected);
-        // SubscribeLocalEvent<MiningServerConsoleComponent, ConsoleSetServerPowerMessage>(OnSetServerPower);
-        // SubscribeLocalEvent<MiningServerConsoleComponent, ConsoleSetServerModeMessage>(OnSetServerMode);
     }
-
-    // private void OnExamine(Entity<MiningServerComponent> ent, ref ExaminedEvent args)
-    // {
-    //     var component = ent.Comp;
-
-    //     using (args.PushGroup(nameof(MiningServerComponent)))
-    //     {
-    //         args.PushText(Loc.GetString("mining-server-temperature-text",
-    //             ("tempK", $"{component.CurrentTemperature:0.#}"),
-    //             ("tempC", $"{TemperatureHelpers.KelvinToCelsius(component.CurrentTemperature):0.#}")));
-    //     }
-    // } // Move to shared for fast update
 
     private void OnGetPointsPerSecond(Entity<MiningServerComponent> source, ref ResearchServerGetPointsPerSecondEvent args)
     {
@@ -185,52 +165,6 @@ public sealed partial class MiningServerSystem : SharedMiningServerSystem
         Dirty(source.Owner, component);
     }
 
-    // private void OnSetServerPower(Entity<MiningServerConsoleComponent> ent, ref ConsoleSetServerPowerMessage args)
-    // {
-    //     if (GetServer(args.ServerId) is not { } server)
-    //         return;
-
-    //     server.Comp.Power = args.Power;
-    //     Dirty(server);
-    // }
-
-    // private void OnSetServerMode(Entity<MiningServerConsoleComponent> ent, ref ConsoleSetServerModeMessage args)
-    // {
-    //     if (GetServer(args.ServerId) is not { } server)
-    //         return;
-
-    //     server.Comp.Mode = args.Mode;
-    //     Dirty(server);
-    // }
-
-    // private void OnGetServerListMessage(Entity<MiningServerConsoleComponent> ent, ref ConsoleGetServerListMessage args)
-    // {
-    //     if (!_ui.IsUiOpen(ent.Owner, MiningServerConsoleUiKey.Key))
-    //         return;
-    //     UpdateConsoleUI(ent.Owner);
-    // }
-
-    // private void OnPointsChanged(Entity<MiningServerConsoleComponent> ent, ref ResearchServerPointsChangedEvent args)
-    // {
-    //     if (!_ui.IsUiOpen(ent.Owner, MiningServerConsoleUiKey.Key))
-    //         return;
-    //     UpdateConsoleUI(ent.Owner);
-    // }
-
-    // private void OnDataChanged(Entity<MiningServerConsoleComponent> ent, ref ResearchServerDataChangedEvent args)
-    // {
-    //     if (!_ui.IsUiOpen(ent.Owner, MiningServerConsoleUiKey.Key))
-    //         return;
-    //     UpdateConsoleUI(ent.Owner);
-    // }
-
-    // private void OnServerSelected(Entity<MiningServerConsoleComponent> ent, ref ResearchClientServerSelectedMessage args)
-    // {
-    //     if (!_ui.IsUiOpen(ent.Owner, MiningServerConsoleUiKey.Key))
-    //         return;
-    //     UpdateConsoleUI(ent.Owner);
-    // }
-
     private void OnServerStartup(EntityUid uid, MiningServerComponent component, ComponentStartup args)
     {
         var unusedId = EntityQuery<MiningServerComponent>(true)
@@ -238,55 +172,6 @@ public sealed partial class MiningServerSystem : SharedMiningServerSystem
         component.Id = unusedId;
         Dirty(uid, component);
     }
-
-    // public void UpdateConsoleUI(EntityUid consoleUid)
-    // {
-    //     var data = 0;
-
-    //     if (TryComp<ResearchClientComponent>(consoleUid, out var clientComponent) && _research.TryGetClientServer(consoleUid, out var serverUid, out var serverComponent, clientComponent))
-    //     {
-    //         data = clientComponent.ConnectedToServer ? serverComponent.Data : 0;
-    //     }
-
-    //     var servers = GetServers(consoleUid);
-    //     var state = new MiningServerConsoleBoundInterfaceState(servers, data);
-
-    //     _ui.SetUiState(consoleUid, MiningServerConsoleUiKey.Key, state);
-    // }
-
-    // private List<MiningServerData> GetServers(EntityUid consoleUid)
-    // {
-    //     var list = new List<MiningServerData>();
-    //     var consoleGrid = Transform(consoleUid).GridUid;
-
-    //     var query = EntityQueryEnumerator<MiningServerComponent, TransformComponent, MetaDataComponent>();
-    //     while (query.MoveNext(out var uid, out var server, out var xform, out var meta))
-    //     {
-    //         if (xform.GridUid != consoleGrid)
-    //             continue;
-
-    //         list.Add(new MiningServerData(
-    //             GetNetEntity(uid),
-    //             server.Mode,
-    //             server.Power,
-    //             server.CurrentTemperature,
-    //             server.Id));
-    //     }
-
-    //     return list;
-    // }
-
-    // private Entity<MiningServerComponent>? GetServer(int id)
-    // {
-    //     var query = EntityQueryEnumerator<MiningServerComponent>();
-    //     while (query.MoveNext(out var uid, out var component))
-    //     {
-    //         if (component.Id == id)
-    //             return (uid, component);
-    //     }
-
-    //     return null;
-    // }
 
     public bool CanProduce(Entity<MiningServerComponent> source)
     {

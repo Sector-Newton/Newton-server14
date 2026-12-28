@@ -58,6 +58,12 @@ namespace Content.Shared.Newton.MiningServer.Components
     }
 
     [Serializable, NetSerializable]
+    public sealed class ConsolePrintDiskMessage : BoundUserInterfaceMessage
+    {
+
+    }
+
+    [Serializable, NetSerializable]
     public sealed class MiningServerConsoleSendData : BoundUserInterfaceMessage
     {
         public int Data;

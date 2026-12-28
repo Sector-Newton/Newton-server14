@@ -96,3 +96,14 @@
     data: 10000
   - type: StaticPrice
     price: 100000
+
+- type: entity
+  parent: ResearchDataDisk
+  id: ResearchDataDiskDEBUG
+  name: data disk (DEBUG)
+  description: A disk for the sell in cargo
+  components:
+  - type: ResearchDataDisk
+    data: 1000000
+  - type: StaticPrice
+    price: 0

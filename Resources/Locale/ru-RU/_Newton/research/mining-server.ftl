@@ -38,6 +38,17 @@ mining-server-console-card-mode-label = Режим:
 mining-server-console-card-mode-points-label = Очки
 mining-server-console-card-mode-data-label = Данные
 
+# disk
+
+ent-ResearchDataDisk = Диск данных
+    .desc = Диск, который содержит обработанные данные корпорации NanoTrasen. Можно продать
+ent-ResearchDataDisk10 = Диск данных (10000)
+    .desc = { ent-ResearchDataDisk.desc }
+ent-ResearchDataDiskDEBUG = Диск данных (ДЕБАГ)
+    .desc = СРОЧНО! Развернитесь, пройдите до ближайшего департамента администрации и сдайте данный предмет! Иначе вы можете получить наказание в виде ушек и костюма горничной!
+
+research-data-disk-inserted = Вы вставляете диск, добавляя { $data } данных на сервер.
+
 # guide
 
 guide-entry-mining-server = Сервера и данные

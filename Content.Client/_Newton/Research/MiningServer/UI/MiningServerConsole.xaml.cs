@@ -17,6 +17,7 @@ public sealed partial class MiningServerConsole : FancyWindow
     public Action<int, MiningServerMode>? OnModeSetButtonPressed;
     public Action? OnServerButtonPressed;
     public Action? OnRefreshButtonPressed;
+    public Action? OnPrintButtonPressed;
 
     public EntityUid Entity;
     private Dictionary<int, MiningServerConsoleCard> _cards = new();
@@ -28,6 +29,7 @@ public sealed partial class MiningServerConsole : FancyWindow
 
         ServerButton.OnPressed += _ => OnServerButtonPressed?.Invoke();
         RefreshButton.OnPressed += _ => OnRefreshButtonPressed?.Invoke();
+        PrintButton.OnPressed += _ => OnPrintButtonPressed?.Invoke();
     }
 
     public void SetEntity(EntityUid entity)

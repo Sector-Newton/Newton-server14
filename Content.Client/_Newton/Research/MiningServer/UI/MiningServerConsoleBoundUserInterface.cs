@@ -38,6 +38,11 @@ public sealed class MiningServerConsoleBoundUserInterface : BoundUserInterface
             SendMessage(new ConsoleGetServerListMessage());
         };
 
+        _console.OnPrintButtonPressed += () =>
+        {
+            SendMessage(new ConsolePrintDiskMessage());
+        };
+
         _console.OnPowerSetSliderReleased += (id, power) =>
         {
             SendMessage(new ConsoleSetServerPowerMessage(id, power));
