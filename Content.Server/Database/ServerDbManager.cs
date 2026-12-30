@@ -226,6 +226,7 @@ namespace Content.Server.Database
         #region Discord Auth
 
         Task<bool> GetLinkedStatusAsync(Guid player);
+        Task<bool> GetLinkedStatusAsync(ulong discordId);
 
         Task<ulong> GetLinkedDiscordAsync(Guid player);
 
@@ -788,6 +789,12 @@ namespace Content.Server.Database
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetLinkedStatusAsync(player));
+        }
+
+        public Task<bool> GetLinkedStatusAsync(ulong discordId)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetLinkedStatusAsync(discordId));
         }
 
         public Task<ulong> GetLinkedDiscordAsync(Guid player)

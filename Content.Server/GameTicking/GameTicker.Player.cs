@@ -59,8 +59,8 @@ namespace Content.Server.GameTicking
                     // Make the player actually join the game.
                     // timer time must be > tick length
                     // Corvax-Queue-Start
-                    if (!IoCManager.Instance!.TryResolveType<IServerJoinQueueManager>(out _))
-                        Timer.Spawn(0, () => _playerManager.JoinGame(args.Session));
+                    // if (!IoCManager.Instance!.TryResolveType<IServerJoinQueueManager>(out _))
+                    //     Timer.Spawn(0, () => _playerManager.JoinGame(args.Session));
                     // Corvax-Queue-End
 
                     var record = await _db.GetPlayerRecordByUserId(args.Session.UserId);

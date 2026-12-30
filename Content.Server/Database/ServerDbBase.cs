@@ -1014,6 +1014,13 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             return await db.DbContext.DiscordLinkRecord.AnyAsync(w => w.UserId == player);
         }
 
+        public async Task<bool> GetLinkedStatusAsync(ulong discordId)
+        {
+            await using var db = await GetDb();
+
+            return await db.DbContext.DiscordLinkRecord.AnyAsync(w => w.DiscordId == (long)discordId);
+        }
+
         public async Task<ulong> GetLinkedDiscordAsync(Guid player)
         {
             await using var db = await GetDb();
